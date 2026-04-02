@@ -1,0 +1,25 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>My Watchlist</h2>
+    
+    {% if listings %}
+        <div class="row">
+            {% for listing in listings %}
+                <div class="card" style="width: 18rem; margin: 1rem;">
+                    {% if listing.image_url %}
+                        <img src="{{ listing.image_url }}" class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ listing.title }}</h5>
+                        <p class="card-text">{{ listing.description|truncatechars:100 }}</p>
+                        <p><strong>Price:</strong> ${{ listing.current_price|default:listing.starting_bid }}</p>
+                        <a href="{% url 'listing_page' listing.id %}" class="btn btn-primary">View Listing</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Your watchlist is empty.</p>
+    {% endif %}
+{% endblock %}
